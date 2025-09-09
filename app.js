@@ -1,4 +1,5 @@
 import express from "express";
+
 const app = express();
 export default app;
 
@@ -32,3 +33,20 @@ app.route("/employees/:id").get((req, res) => {
 
   res.send(employee);
 });
+
+import router from "#Api/Employee";
+
+app.use("employee", router);
+
+app.post('/employees', (req, res) => {
+  if (!employees.body || employees.name(employees.body).length === 0) {
+    return res.status(400).send({ message: 'Request body.' });
+  }
+  res.status(201).send(newEmployee);
+});
+
+app.post (`/employees`, (req, res ) =>{
+  const { newEmployee } = req.body;
+  
+  
+})
